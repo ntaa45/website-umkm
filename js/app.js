@@ -241,22 +241,27 @@ function renderProduk(kategoriAktif = "Semua") {
   });
 }
 
-// P11: EVENT LISTENER TOMBOL FILTER
-const tombolFilter = document.querySelectorAll("[data-filter]");
+// P13: KATALOG LAMA HANYA UNTUK HALAMAN NON-PRODUK
+const halamanProduk = document.querySelector("#produk-dinamis");
 
-tombolFilter.forEach(tombol => {
-  tombol.addEventListener("click", () => {
-    tombolFilter.forEach(item => {
-      item.classList.remove("is-active");
+if (!halamanProduk) {
+  const tombolFilter = document.querySelectorAll("[data-filter]");
+
+  tombolFilter.forEach(tombol => {
+    tombol.addEventListener("click", () => {
+      tombolFilter.forEach(item => {
+        item.classList.remove("is-active");
+      });
+
+      tombol.classList.add("is-active");
+
+      const kategori = tombol.dataset.filter;
+      renderProduk(kategori);
     });
-
-    tombol.classList.add("is-active");
-
-    const kategori = tombol.dataset.filter;
-    renderProduk(kategori);
   });
-});
 
+  renderProduk("Semua");
+}
 // Menampilkan semua produk saat halaman dibuka
 renderProduk("Semua");
 
@@ -268,19 +273,20 @@ renderProduk();
 console.table(produk);
 
 // TOMBOL GRID DAN FLEXBOX
-const catalog = document.querySelector("#catalog");
-const status = document.querySelector("#layoutStatus");
+// TOMBOL GRID DAN FLEXBOX
+const catalog = document.querySelector("#produk-dinamis");
+const statusLayout = document.querySelector("#layoutStatus");
 
 document.querySelectorAll("[data-layout]").forEach((button) => {
   button.addEventListener("click", () => {
-    if (!catalog || !status) return;
+    if (!catalog || !statusLayout) return;
 
     const mode = button.dataset.layout;
 
     catalog.classList.remove("layout-grid", "layout-flex");
     catalog.classList.add("layout-" + mode);
 
-    status.textContent = mode === "grid"
+    statusLayout.textContent = mode === "grid"
       ? "Mode aktif: Grid dua dimensi"
       : "Mode aktif: Flexbox satu dimensi dengan wrapping";
   });

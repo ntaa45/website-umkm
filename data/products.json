@@ -1,0 +1,56 @@
+[
+  {
+    "nama": "Kopi Tubruk Signature",
+    "kategori": "Minuman",
+    "harga": 18000,
+    "stok": 12,
+    "unggulan": true,
+    "deskripsi": "Kopi hitam dengan rasa kuat dan khas.",
+    "gambar": "img/5266/img/kopi-tubruk.jpg"
+  },
+  {
+    "nama": "Cold Brew Aren",
+    "kategori": "Minuman",
+    "harga": 22000,
+    "stok": 8,
+    "unggulan": true,
+    "deskripsi": "Kopi dingin dengan manis gula aren.",
+    "gambar": "img/5266/img/cold-brew.jpg"
+  },
+  {
+    "nama": "Taro Latte",
+    "kategori": "Minuman",
+    "harga": 20000,
+    "stok": 0,
+    "unggulan": false,
+    "deskripsi": "Minuman taro creamy dan menyegarkan.",
+    "gambar": "img/5266/img/taro-latte.jpg"
+  },
+  {
+    "nama": "Chicken Rice Bowl",
+    "kategori": "Makanan",
+    "harga": 25000,
+    "stok": 10,
+    "unggulan": true,
+    "deskripsi": "Nasi dengan ayam dan saus pilihan.",
+    "gambar": "img/5266/img/rice-bowl.jpg"
+  },
+  {
+    "nama": "French Fries",
+    "kategori": "Makanan",
+    "harga": 15000,
+    "stok": 15,
+    "unggulan": false,
+    "deskripsi": "Kentang goreng renyah.",
+    "gambar": "img/5266/img/french-fries.jpg"
+  },
+  {
+    "nama": "Brownies Cokelat",
+    "kategori": "Makanan",
+    "harga": 18000,
+    "stok": 0,
+    "unggulan": false,
+    "deskripsi": "Brownies cokelat lembut.",
+    "gambar": "img/5266/img/brownies.jpg"
+  }
+]
