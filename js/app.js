@@ -1,3 +1,4 @@
+
 // DATA PRODUK LUNARIA COFFEE
 const produk = [
   {
@@ -64,6 +65,8 @@ const formatRupiah = (harga) => {
     maximumFractionDigits: 0
   }).format(harga);
 };
+
+// UJI FORMAT HARGA
 console.log("Uji formatRupiah:");
 console.log(formatRupiah(18000));
 console.log(formatRupiah(25000));
@@ -76,19 +79,19 @@ function statusStok(stok) {
       label: "Tersedia",
       className: "tersedia"
     };
-  } else {
-    return {
-      label: "Tidak Tersedia",
-      className: "tidak-tersedia"
-    };
   }
+
+  return {
+    label: "Tidak Tersedia",
+    className: "tidak-tersedia"
+  };
 }
 
+// UJI STATUS STOK
 console.log("Uji statusStok:");
 console.log(statusStok(10));
 console.log(statusStok(0));
 console.log(statusStok(-1));
-
 
 // FUNGSI MEMBUAT KARTU PRODUK
 function buatKartuProduk(item) {
@@ -116,14 +119,11 @@ function buatKartuProduk(item) {
   `;
 }
 
-// UJI FUNGSI buatKartuProduk()
-const hasilKartu = buatKartuProduk(produk[0]);
-
+// UJI FUNGSI KARTU PRODUK
 console.log("Uji buatKartuProduk:");
-console.log(hasilKartu);
+console.log(buatKartuProduk(produk[0]));
 
 // UJI ARRAY METHODS
-
 const hasilFilter = produk.filter(item => item.stok > 0);
 console.log("Hasil filter:", hasilFilter);
 
@@ -135,7 +135,6 @@ console.log("Hasil find:", hasilFind);
 
 // UJI FOREACH
 console.log("Uji forEach:");
-
 produk.forEach((item, index) => {
   console.log(index + 1, item.nama, item.stok);
 });
@@ -143,9 +142,7 @@ produk.forEach((item, index) => {
 // UJI CONSOLE TABLE
 console.table(produk);
 
-
-
-// P11: MEMBUAT ELEMEN KARTU PRODUK
+// MEMBUAT ELEMEN KARTU PRODUK
 function buatElemenProduk(item) {
   const kartu = document.createElement("article");
   kartu.className = "demo-product-card";
@@ -187,7 +184,7 @@ function buatElemenProduk(item) {
   return kartu;
 }
 
-// P11: EMPTY STATE
+// EMPTY STATE
 function buatEmptyState(kategori) {
   const pesan = document.createElement("div");
   pesan.className = "empty-state";
@@ -197,7 +194,7 @@ function buatEmptyState(kategori) {
   return pesan;
 }
 
-// P11: RENDER PRODUK BERDASARKAN KATEGORI
+// RENDER KATALOG LAMA
 function renderProduk(kategoriAktif = "Semua") {
   const tempatProduk = document.querySelector("#produk-dinamis");
   const tempatRingkasan = document.querySelector("#produk-ringkasan");
@@ -219,29 +216,24 @@ function renderProduk(kategoriAktif = "Semua") {
     );
   }
 
-  // Membersihkan kartu sebelumnya
   tempatProduk.replaceChildren();
 
-  // Menampilkan jumlah produk
   tempatRingkasan.textContent =
     "Kategori " + kategoriAktif + " menampilkan " +
     hasilFilter.length + " produk dari " +
     produk.length + " total produk.";
 
-  // Menampilkan empty state jika tidak ada hasil
   if (hasilFilter.length === 0) {
     tempatProduk.append(buatEmptyState(kategoriAktif));
     return;
   }
 
-  // Membuat dan memasukkan kartu produk
   hasilFilter.forEach(item => {
-    const kartu = buatElemenProduk(item);
-    tempatProduk.append(kartu);
+    tempatProduk.append(buatElemenProduk(item));
   });
 }
 
-// P13: KATALOG LAMA HANYA UNTUK HALAMAN NON-PRODUK
+// KATALOG LAMA HANYA UNTUK HALAMAN NON-PRODUK
 const halamanProduk = document.querySelector("#produk-dinamis");
 
 if (!halamanProduk) {
@@ -254,71 +246,47 @@ if (!halamanProduk) {
       });
 
       tombol.classList.add("is-active");
-
-      const kategori = tombol.dataset.filter;
-      renderProduk(kategori);
+      renderProduk(tombol.dataset.filter);
     });
   });
 
   renderProduk("Semua");
 }
-// Menampilkan semua produk saat halaman dibuka
-renderProduk("Semua");
 
 
-// MEMANGGIL FUNGSI RENDER PRODUK
-renderProduk();
-
-// MENAMPILKAN DATA DI CONSOLE
-console.table(produk);
-
-// TOMBOL GRID DAN FLEXBOX
-// TOMBOL GRID DAN FLEXBOX
-const catalog = document.querySelector("#produk-dinamis");
-const statusLayout = document.querySelector("#layoutStatus");
-
-document.querySelectorAll("[data-layout]").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (!catalog || !statusLayout) return;
-
-    const mode = button.dataset.layout;
-
-    catalog.classList.remove("layout-grid", "layout-flex");
-    catalog.classList.add("layout-" + mode);
-
-    statusLayout.textContent = mode === "grid"
-      ? "Mode aktif: Grid dua dimensi"
-      : "Mode aktif: Flexbox satu dimensi dengan wrapping";
-  });
-});
 // MENAMPILKAN GALERI PRODUK
 function renderGaleri() {
   const tempatGaleri = document.querySelector("#galeri-dinamis");
 
   if (!tempatGaleri) return;
 
-  let hasilGaleri = "";
+  tempatGaleri.innerHTML = "";
 
-  produk.forEach((item) => {
-    hasilGaleri += `
-      <figure class="product-card">
-        <img src="${item.gambar}" alt="${item.nama}">
-        <figcaption>
-          <strong>${item.nama}</strong>
-          <p>${item.deskripsi}</p>
-        </figcaption>
-      </figure>
-    `;
+  produk.forEach(item => {
+    const figure = document.createElement("figure");
+    figure.className = "product-card";
+
+    const gambar = document.createElement("img");
+    gambar.src = item.gambar;
+    gambar.alt = item.nama;
+
+    const caption = document.createElement("figcaption");
+
+    const judul = document.createElement("strong");
+    judul.textContent = item.nama;
+
+    const deskripsi = document.createElement("p");
+    deskripsi.textContent = item.deskripsi;
+
+    caption.append(judul, deskripsi);
+    figure.append(gambar, caption);
+    tempatGaleri.append(figure);
   });
-
-  tempatGaleri.innerHTML = hasilGaleri;
 }
 
-// MEMANGGIL FUNGSI GALERI
 renderGaleri();
 
-
- // HAMBURGER MENU
+// HAMBURGER MENU
 function aktifkanHamburger() {
   const menuToggle = document.querySelector(".menu-toggle");
   const navMenu = document.querySelector("#nav-menu");

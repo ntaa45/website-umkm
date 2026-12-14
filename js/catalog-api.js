@@ -63,46 +63,48 @@ function tampilkanError(pesan) {
   tempatProduk.append(elemen);
   tempatRingkasan.textContent = "Produk gagal dimuat.";
 }
-
-// Membuat elemen kartu produk
+// Membuat kartu produk menggunakan Bootstrap Card
 function buatElemenProduk(item) {
   const kartu = document.createElement("article");
-  kartu.className = "demo-product-card";
+  kartu.className = "card shadow-sm";
+  const isiKartu = document.createElement("div");
+  isiKartu.className = "card-body d-flex flex-column";
 
   if (item.unggulan) {
     const badge = document.createElement("span");
-    badge.className = "demo-badge";
+    badge.className = "badge text-bg-warning align-self-start mb-2";
     badge.textContent = "Produk Unggulan";
-    kartu.append(badge);
+    isiKartu.append(badge);
   }
 
   const judul = document.createElement("h3");
+  judul.className = "card-title h5";
   judul.textContent = item.nama;
 
   const deskripsi = document.createElement("p");
+  deskripsi.className = "card-text";
   deskripsi.textContent = item.deskripsi;
 
   const kategori = document.createElement("p");
+  kategori.className = "text-muted small";
   kategori.textContent = "Kategori: " + item.kategori;
 
   const infoStok = document.createElement("p");
+  infoStok.className = "mb-2";
   infoStok.textContent = "Stok: ";
 
   const stok = statusStok(item.stok);
   const labelStok = document.createElement("span");
   labelStok.className = "status-stok " + stok.className;
   labelStok.textContent = stok.label;
-
   infoStok.append(labelStok);
 
-  const aksi = document.createElement("div");
-  aksi.className = "card-actions";
-
   const harga = document.createElement("strong");
+  harga.className = "mt-auto d-block";
   harga.textContent = formatRupiah(item.harga);
 
-  aksi.append(harga);
-  kartu.append(judul, deskripsi, kategori, infoStok, aksi);
+  isiKartu.append(judul, deskripsi, kategori, infoStok, harga);
+  kartu.append(isiKartu);
 
   return kartu;
 }
@@ -200,5 +202,32 @@ async function loadProducts() {
   }
 }
 
-// Menjalankan pengambilan data
+// PENGATURAN GRID DAN FLEXBOX
+function aktifkanLayout() {
+  const tombolLayout = document.querySelectorAll("[data-layout]");
+
+  if (!tempatProduk) return;
+
+  // Layout awal
+  tempatProduk.classList.add("layout-grid");
+
+  tombolLayout.forEach((tombol) => {
+    tombol.addEventListener("click", () => {
+      const mode = tombol.dataset.layout;
+      const statusLayout = document.querySelector("#layoutStatus");
+
+      tempatProduk.classList.remove("layout-grid", "layout-flex");
+      tempatProduk.classList.add("layout-" + mode);
+
+      if (statusLayout) {
+        statusLayout.textContent = mode === "grid"
+          ? "Mode aktif: Grid dua dimensi"
+          : "Mode aktif: Flexbox satu dimensi dengan wrapping";
+      }
+    });
+  });
+}
+
+// Menjalankan fitur
+aktifkanLayout();
 loadProducts();
